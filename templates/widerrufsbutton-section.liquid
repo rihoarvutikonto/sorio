@@ -1,0 +1,50 @@
+{% comment %}
+  Shopify Liquid Section Template — German § 356a BGB Widerrufsbutton (Draft Starting Point)
+  IMPORTANT: Legal text & exact email confirmation flow must be reviewed by the merchant's legal counsel.
+  Key statutory requirements (§ 356a BGB, effective June 19, 2026):
+  1. Permanently accessible without login wall ("Vertrag widerrufen")
+  2. Two-step confirmation flow ("Vertrag widerrufen" -> form -> "Widerruf bestätigen")
+  3. No mandatory "reason for withdrawal" field
+  4. Immediate timestamped electronic acknowledgement on a durable medium (wire form action to Shopify Flow / email webhook)
+{% endcomment %}
+
+<section class="sr2027-widerruf" aria-labelledby="sr2027-widerruf-heading">
+  <h2 id="sr2027-widerruf-heading" style="font-size:1.15rem;margin-bottom:0.5rem;">
+    Vertrag widerrufen
+  </h2>
+
+  <details id="sr2027-widerruf-flow">
+    <summary style="display:inline-block;padding:0.65rem 1.25rem;background:#111827;color:#ffffff;border-radius:6px;cursor:pointer;font-weight:600;list-style:none;">
+      Vertrag widerrufen
+    </summary>
+
+    {% form 'contact', id: 'sr2027-widerruf-form' %}
+      {% if form.posted_successfully? %}
+        <p role="status" style="margin-top:0.75rem;padding:0.75rem;border:1px solid #10b981;border-radius:6px;">
+          Ihr Widerruf wurde am {{ 'now' | date: '%d.%m.%Y um %H:%M Uhr' }} übermittelt. Bitte prüfen Sie Ihr E-Mail-Postfach für die Eingangsbestätigung.
+        </p>
+      {% endif %}
+
+      {{ form.errors | default_errors }}
+      <input type="hidden" name="contact[tags]" value="widerruf-356a-bgb" />
+
+      <div style="display:grid;gap:0.65rem;max-width:420px;margin-top:0.9rem;">
+        <div>
+          <label for="widerruf-name">Vor- und Nachname *</label>
+          <input id="widerruf-name" type="text" name="contact[name]" required style="width:100%;padding:0.5rem;" />
+        </div>
+        <div>
+          <label for="widerruf-email">E-Mail-Adresse *</label>
+          <input id="widerruf-email" type="email" name="contact[email]" required style="width:100%;padding:0.5rem;" />
+        </div>
+        <div>
+          <label for="widerruf-order">Bestellnummer (optional)</label>
+          <input id="widerruf-order" type="text" name="contact[order_number]" style="width:100%;padding:0.5rem;" />
+        </div>
+        <button type="submit" style="padding:0.7rem 1.25rem;background:#0f766e;color:#ffffff;border:0;border-radius:6px;font-weight:700;cursor:pointer;">
+          Widerruf bestätigen
+        </button>
+      </div>
+    {% endform %}
+  </details>
+</section>

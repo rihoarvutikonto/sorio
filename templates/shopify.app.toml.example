@@ -1,0 +1,24 @@
+# Example shopify.app.toml snippet for Shopify 2027 security compliance
+# Review exact field names against current shopify.dev CLI docs before deploying to a client app!
+
+name = "YOUR_APP_NAME"
+client_id = "YOUR_CLIENT_ID"
+application_url = "https://YOUR_APP_URL"
+embedded = true
+
+[access_scopes]
+scopes = "read_products,read_orders"
+
+[auth]
+redirect_urls = [
+  "https://YOUR_APP_URL/auth/callback"
+]
+
+# Required before Jan 1, 2027 (custom apps outside owning org) & Jan 15, 2027 (public apps)
+# Configure static egress IPs / CIDR ranges in Dev Dashboard -> App Security -> IP allowlist
+# AND declare allowed network sources if your storefront extension contacts external APIs.
+# [network_access]
+# allowed_sources = ["https://api.sorio.eu"]
+
+[webhooks]
+api_version = "2026-10"

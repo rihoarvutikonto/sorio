@@ -1,0 +1,12 @@
+{
+  "name": "shopify-rescue-2027",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local, zero-permanent-action Shopify 2027 security & EU/German compliance scanner, landing page, and remediation templates.",
+  "scripts": {
+    "scan": "node scanner/scan.mjs scanner/targets.example.txt",
+    "test": "node scanner/test_mock.mjs",
+    "preview": "node scripts/serve-landing.mjs"
+  }
+}
